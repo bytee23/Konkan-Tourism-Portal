@@ -4,9 +4,8 @@ var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 
-var indexRouter = require('./routes/index');
-
 var app = express();
+
 
 // Middleware
 app.use(logger('dev'));
@@ -14,22 +13,31 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 
-// Serve HTML, CSS, JS, Images from public folder
+
+// Public folder
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Routes
-app.use('/', indexRouter);
 
-// 404 Error
-app.use(function(req, res, next) {
+// Home Page
+app.get('/', function(req, res){
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
+
+// 404
+app.use(function(req, res, next){
     next(createError(404));
 });
 
+
 // Error Handler
-app.use(function(err, req, res, next) {
-    console.log(err);
+app.use(function(err, req, res, next){
+
     res.status(err.status || 500);
+
     res.send(err.message);
+
 });
+
 
 module.exports = app;
