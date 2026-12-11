@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mango & Waves | Konkan Food</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f8f9fa;
+}
+
+
+/* Navbar */
+
+.navbar{
+background:rgba(0,0,0,0.8);
+}
+
+.brand{
+color:white;
+font-size:28px;
+font-weight:700;
+}
+
+
+
+/* Hero */
+
+.food-header{
+
+height:55vh;
+
+background:
+linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+url("https://images.unsplash.com/photo-1601050690597-df0568f70950");
+
+background-size:cover;
+background-position:center;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+text-align:center;
+color:white;
+
+margin-top:60px;
+
+}
+
+
+.food-header h1{
+font-size:45px;
+font-weight:700;
+}
+
+
+/* Section */
+
+.food-section{
+padding:60px 0;
+}
+
+
+.section-title{
+
+text-align:center;
+color:#006994;
+font-weight:700;
+margin-bottom:35px;
+
+}
+
+
+/* Search */
+
+.search-box{
+
+max-width:500px;
+margin:0 auto 40px;
+
+}
+
+
+
+/* Cards */
+
+.food-card{
+
+border:none;
+border-radius:20px;
+overflow:hidden;
+
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+
+transition:.3s;
+
+height:100%;
+
+}
+
+
+.food-card:hover{
+
+transform:translateY(-8px);
+
+}
+
+
+
+.food-card img{
+
+height:230px;
+width:100%;
+object-fit:cover;
+
+}
+
+
+
+.food-name{
+
+color:#006994;
+font-weight:700;
+
+}
+
+
+.food-location{
+
+color:#777;
+
+}
+
+
+.food-desc{
+
+color:#555;
+font-size:15px;
+
+}
+
+
+.badge-konkan{
+
+background:#ff9f1c;
+color:white;
+
+padding:7px 15px;
+
+border-radius:20px;
+
+}
+
+
+
+/* Footer */
+
+footer{
+
+background:#006994;
+color:white;
+
+text-align:center;
+
+padding:20px;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg fixed-top">
+
+<div class="container">
+
+
+<a class="navbar-brand brand" href="index.html">
+🥭 Mango & Waves
+</a>
+
+
+<button class="navbar-toggler bg-light"
+data-bs-toggle="collapse"
+data-bs-target="#menu">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+
+<div class="collapse navbar-collapse" id="menu">
+
+<ul class="navbar-nav ms-auto">
+
+
+<li class="nav-item">
+<a class="nav-link text-white" href="index.html">
+Home
+</a>
+</li>
+
+
+<li class="nav-item">
+<a class="nav-link text-white" href="destinations.html">
+Destinations
+</a>
+</li>
+
+
+<li class="nav-item">
+<a class="nav-link text-white" href="hotels.html">
+Hotels
+</a>
+</li>
+
+
+<li class="nav-item">
+<a class="nav-link text-white active" href="food.html">
+Food
+</a>
+</li>
+
+
+<li class="nav-item">
+<a class="nav-link text-white" href="login.html">
+Login
+</a>
+</li>
+
+
+</ul>
+
+</div>
+
+
+</div>
+
+</nav>
+
+
+
+
+<!-- Hero -->
+
+
+<section class="food-header">
+
+<div>
+
+<h1>
+Taste the Authentic Flavours of Konkan
+</h1>
+
+
+<p>
+Traditional sweets, Malvani cuisine & coastal seafood 🌊
+</p>
+
+
+</div>
+
+</section>
+
+
+
+
+
+<section class="food-section">
+
+
+<div class="container">
+
+
+<h2 class="section-title">
+
+Famous Konkan Foods
+
+</h2>
+
+
+
+<div class="search-box">
+
+<input type="text"
+id="foodSearch"
+class="form-control"
+placeholder="Search food...">
+
+</div>
+
+
+
+
+<div class="row g-4">
+
+
+
+
+
+<!-- Kharwas -->
+
+<div class="col-md-4">
+
+<div class="card food-card">
+
+<img src="https://images.unsplash.com/photo-1551024506-0bccd828d307">
+
+
+<div class="card-body">
+
+<span class="badge-konkan">
+Sweet
+</span>
+
+<h4 class="food-name mt-3">
+Kharwas
+</h4>
+
+
+<p class="food-location">
+📍 Traditional Konkan Dessert
+</p>
+
+
+<p class="food-desc">
+Soft milk-based dessert prepared from colostrum milk, famous in Konkan homes.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+
+
+<!-- Shirwale -->
+
+
+<div class="col-md-4">
+
+<div class="card food-card">
+
+<img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd">
+
+
+<div class="card-body">
+
+<span class="badge-konkan">
+Sweet
+</span>
+
+
+<h4 class="food-name mt-3">
+Shirwale
+</h4>
+
+
+<p class="food-location">
+📍 Konkan Traditional Dish
+</p>
+
+
+<p class="food-desc">
+Soft rice noodles served with coconut milk and jaggery.
+</p>
+
+
+</div>
+
+</div>
+
+</div>
+
+
+
+
+
+
+
+<!-- Kombdi Wade -->
+
+
+<div class="col-md-4">
+
+<div class="card food-card">
+
+<img src="https://images.unsplash.com/photo-1601050690597-df0568f70950">
+
+
+<div class="card-body">
+
+
+<span class="badge-konkan">
+Non Veg
+</span>
+
+
+<h4 class="food-name mt-3">
+Kombdi Wade
+</h4>
+
+
+<p class="food-location">
+📍 Malvani Speciality
+</p>
+
+
+<p class="food-desc">
+Spicy Malvani chicken curry served with crispy rice flour wade.
+</p>
+
+
+</div>
+
+</div>
+
+</div>
+
+
+
+
+
+
+<!-- Surmai -->
+
+
+<div class="col-md-4">
+
+<div class="card food-card">
+
+<img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f">
+
+
+<div class="card-body">
+
+
+<span class="badge-konkan">
+Seafood
+</span>
+
+
+<h4 class="food-name mt-3">
+Surmai Thali
+</h4>
+
+
+<p class="food-location">
+📍 Malvan, Sindhudurg
+</p>
+
+
+<p class="food-desc">
+Surmai fry, fish curry, rice and solkadhi.
+</p>
+
+
+</div>
+
+</div>
+
+</div>
+
+
+
+
+
+<!-- Bangda -->
+
+
+<div class="col-md-4">
+
+<div class="card food-card">
+
+
+<img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b">
+
+
+<div class="card-body">
+
+
+<span class="badge-konkan">
+Seafood
+</span>
+
+
+<h4 class="food-name mt-3">
+Bangda Thali
+</h4>
+
+
+<p class="food-location">
+📍 Konkan Coast
+</p>
+
+
+<p class="food-desc">
+Traditional bangda fry with Malvani curry and rice.
+</p>
+
+
+</div>
+
+</div>
+
+</div>
+
+
+
+
+
+
+
+<!-- Prawns -->
+
+
+<div class="col-md-4">
+
+<div class="card food-card">
+
+
+<img src="https://images.unsplash.com/photo-1563379926898-05f4575a45d8">
+
+
+<div class="card-body">
+
+
+<span class="badge-konkan">
+Seafood
+</span>
+
+
+<h4 class="food-name mt-3">
+Prawns Thali
+</h4>
+
+
+<p class="food-location">
+📍 Coastal Konkan
+</p>
+
+
+<p class="food-desc">
+Fresh prawns curry served with rice and solkadhi.
+</p>
+
+
+</div>
+
+</div>
+
+</div>
+
+
+
+
+
+
+<!-- Sol Kadhi -->
+
+
+<div class="col-md-4">
+
+<div class="card food-card">
+
+
+<img src="https://images.unsplash.com/photo-1547592180-7b9d7e5c2b4c">
+
+
+<div class="card-body">
+
+
+<span class="badge-konkan">
+Drink
+</span>
+
+
+<h4 class="food-name mt-3">
+Sol Kadhi
+</h4>
+
+
+<p class="food-location">
+📍 Maharashtra Konkan
+</p>
+
+
+<p class="food-desc">
+Refreshing kokum and coconut milk drink.
+</p>
+
+
+</div>
+
+</div>
+
+</div>
+
+
+
+
+
+
+<!-- Aluwadi -->
+
+
+<div class="col-md-4">
+
+<div class="card food-card">
+
+
+<img src="https://images.unsplash.com/photo-1601050690597-df0568f70950">
+
+
+<div class="card-body">
+
+
+<span class="badge-konkan">
+Snack
+</span>
+
+
+<h4 class="food-name mt-3">
+Aluwadi
+</h4>
+
+
+<p class="food-location">
+📍 Maharashtra
+</p>
+
+
+<p class="food-desc">
+Colocasia leaves rolled with spices and gram flour.
+</p>
+
+
+</div>
+
+</div>
+
+</div>
+
+
+
+
+
+
+<!-- Kothimbir Vadi -->
+
+
+<div class="col-md-4">
+
+<div class="card food-card">
+
+
+<img src="https://images.unsplash.com/photo-1601050690597-df0568f70950">
+
+
+<div class="card-body">
+
+
+<span class="badge-konkan">
+Snack
+</span>
+
+
+<h4 class="food-name mt-3">
+Kothimbir Vadi
+</h4>
+
+
+<p class="food-location">
+📍 Maharashtra Special
+</p>
+
+
+<p class="food-desc">
+Crispy coriander snack made with gram flour and spices.
+</p>
+
+
+</div>
+
+</div>
+
+</div>
+
+
+
+
+
+
+<!-- Mango Dessert -->
+
+
+<div class="col-md-4">
+
+<div class="card food-card">
+
+
+<img src="https://images.unsplash.com/photo-1553279768-865429fa0078">
+
+
+<div class="card-body">
+
+
+<span class="badge-konkan">
+Sweet
+</span>
+
+
+<h4 class="food-name mt-3">
+Alphonso Mango Dessert
+</h4>
+
+
+<p class="food-location">
+📍 Ratnagiri & Devgad
+</p>
+
+
+<p class="food-desc">
+Famous Konkan Alphonso mango sweets and aamras.
+</p>
+
+
+</div>
+
+</div>
+
+</div>
+
+
+
+
+</div>
+
+</div>
+
+</section>
+
+
+
+
+
+
+<footer>
+
+© 2026 Mango & Waves | Explore the Taste of Konkan 🌴
+
+</footer>
+
+
+
+
+
+<script>
+
+document.getElementById("foodSearch")
+.addEventListener("input",function(){
+
+
+let search=this.value.toLowerCase();
+
+
+document.querySelectorAll(".food-card")
+.forEach(function(card){
+
+
+let text=card.innerText.toLowerCase();
+
+
+if(text.includes(search)){
+
+card.parentElement.style.display="";
+
+}
+else{
+
+card.parentElement.style.display="none";
+
+}
+
+
+});
+
+
+});
+
+
+</script>
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+
+</body>
+
+</html>
