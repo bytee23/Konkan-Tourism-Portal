@@ -24,7 +24,7 @@
         }
 
         .planner-section {
-            max-width: 700px;
+            max-width: 750px;
             margin: 50px auto;
             background: white;
             padding: 30px;
@@ -47,6 +47,22 @@
             background: #004d70;
             color: white;
         }
+
+        .trip-card {
+            border: none;
+            border-left: 4px solid #006994;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .trip-card h5 {
+            color: #006994;
+            font-weight: bold;
+        }
+
+        .trip-card p {
+            line-height: 1.7;
+        }
     </style>
 </head>
 
@@ -62,14 +78,16 @@
     <div class="planner-section">
 
         <h2>AI Trip Planner</h2>
+
         <p class="text-center text-muted">
             Plan your perfect Konkan trip!
         </p>
 
-        <form>
+        <form id="tripForm">
+
             <div class="mb-3">
                 <label class="form-label">Choose Destination</label>
-                <select class="form-select" required>
+                <select class="form-select" id="destination" required>
                     <option value="">Select Destination</option>
                     <option>Alibaug</option>
                     <option>Ganpatipule</option>
@@ -82,7 +100,7 @@
 
             <div class="mb-3">
                 <label class="form-label">Number of Days</label>
-                <select class="form-select" required>
+                <select class="form-select" id="days" required>
                     <option value="">Select Days</option>
                     <option>1 Day</option>
                     <option>2 Days</option>
@@ -94,7 +112,7 @@
 
             <div class="mb-3">
                 <label class="form-label">Your Budget</label>
-                <select class="form-select" required>
+                <select class="form-select" id="budget" required>
                     <option value="">Select Budget</option>
                     <option>Below ₹3,000</option>
                     <option>₹3,000 - ₹5,000</option>
@@ -105,7 +123,7 @@
 
             <div class="mb-3">
                 <label class="form-label">Travel Preference</label>
-                <select class="form-select" required>
+                <select class="form-select" id="preference" required>
                     <option value="">Select Preference</option>
                     <option>Beaches</option>
                     <option>Adventure</option>
@@ -115,13 +133,201 @@
                 </select>
             </div>
 
-            <button type="submit" class="btn btn-custom">
+            <button type="submit" class="btn btn-custom" id="generateBtn">
                 Generate Trip Plan
             </button>
+
         </form>
+
+        <div id="loadingMessage" class="text-center mt-4" style="display:none;">
+            <div class="spinner-border text-primary"></div>
+            <p class="mt-2">AI is preparing your trip plan...</p>
+        </div>
+
+        <div id="resultSection" class="mt-4" style="display:none;">
+            <hr>
+            <h4 class="text-center mb-4" style="color:#006994;">
+                Your AI Generated Trip Plan
+            </h4>
+            <div id="tripResult"></div>
+        </div>
+
+        <div id="errorMessage" class="alert alert-danger mt-4" style="display:none;"></div>
 
     </div>
 </div>
+
+<script>
+
+
+function formatTripPlan(plan) {
+
+    const result = document.getElementById('tripResult');
+    result.innerHTML = '';
+
+    const lines = plan.split('\n');
+    let currentCard = null;
+    let currentList = null;
+
+    function createCard(heading) {
+
+        const card = document.createElement('div');
+        card.className = 'card trip-card mb-3';
+
+        const body = document.createElement('div');
+        body.className = 'card-body';
+
+        const title = document.createElement('h5');
+        title.textContent = heading;
+
+        body.appendChild(title);
+        card.appendChild(body);
+        result.appendChild(card);
+
+        currentCard = body;
+        currentList = null;
+    }
+
+    function addParagraph(text) {
+        const p = document.createElement('p');
+        p.className = 'mb-2';
+        p.textContent = text.replace(/\*\*/g, '').trim();
+        currentCard.appendChild(p);
+    }
+
+    function addBullet(text) {
+
+        if (!currentList) {
+            currentList = document.createElement('ul');
+            currentList.className = 'mb-2';
+            currentCard.appendChild(currentList);
+        }
+
+        const li = document.createElement('li');
+        li.className = 'mb-2';
+        li.textContent = text.replace(/^[-*•]\s*/, '').replace(/\*\*/g, '').trim();
+
+        currentList.appendChild(li);
+    }
+
+    lines.forEach(function(line) {
+
+        line = line.trim();
+
+        if (!line || line === '---') {
+            currentList = null;
+            return;
+        }
+
+        const isHeading = /^#{1,6}\s/.test(line);
+
+        const heading = line
+            .replace(/^#{1,6}\s*/, '')
+            .replace(/\*\*/g, '')
+            .trim();
+
+        // Day-wise heading
+        if (/^day\s*\d+\s*:/i.test(heading)) {
+            createCard(heading);
+            return;
+        }
+
+        // Main itinerary heading
+        if (/^day[- ]wise itinerary/i.test(heading)) {
+            createCard('Day-wise Itinerary');
+            return;
+        }
+
+        // Other section headings
+        if (isHeading ||
+            /^(food|stay|accommodation|budget|estimated expenses|travel tips|tips|places to visit|activities|total cost|transport|travel recommendations)\s*[:\-]?/i.test(heading)) {
+
+            createCard(heading.replace(/:$/, ''));
+            return;
+        }
+
+        if (!currentCard) {
+            createCard('Your Trip Details');
+        }
+
+        if (/^[-*•]\s/.test(line)) {
+            addBullet(line);
+        } else {
+            currentList = null;
+            addParagraph(line);
+        }
+
+    });
+
+    if (!result.children.length) {
+        createCard('Your Trip Plan');
+        addParagraph(plan);
+    }
+}
+
+
+document.getElementById('tripForm').addEventListener('submit', async function(event) {
+
+    event.preventDefault();
+
+    const destination = document.getElementById('destination').value;
+    const days = document.getElementById('days').value;
+    const budget = document.getElementById('budget').value;
+    const preference = document.getElementById('preference').value;
+
+    const generateBtn = document.getElementById('generateBtn');
+    const loadingMessage = document.getElementById('loadingMessage');
+    const resultSection = document.getElementById('resultSection');
+    const tripResult = document.getElementById('tripResult');
+    const errorMessage = document.getElementById('errorMessage');
+
+    loadingMessage.style.display = 'block';
+    resultSection.style.display = 'none';
+    errorMessage.style.display = 'none';
+
+    generateBtn.disabled = true;
+    generateBtn.innerText = 'Generating...';
+
+    try {
+
+        const response = await fetch('/api/ai/generate-plan', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                destination: destination,
+                days: days,
+                budget: budget,
+                preference: preference
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || 'Something went wrong.');
+        }
+
+        formatTripPlan(data.plan);
+        resultSection.style.display = 'block';
+
+    } catch (error) {
+
+        errorMessage.textContent = error.message;
+        errorMessage.style.display = 'block';
+
+    } finally {
+
+        loadingMessage.style.display = 'none';
+        generateBtn.disabled = false;
+        generateBtn.innerText = 'Generate Trip Plan';
+
+    }
+
+});
+
+</script>
 
 </body>
 </html>

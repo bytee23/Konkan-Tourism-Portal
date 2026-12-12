@@ -11,7 +11,7 @@
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 
-
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 
 *{
@@ -315,6 +315,17 @@ Discover beaches, temples and hidden gems of Konkan 🌊
 
 
 <!-- Destination Cards -->
+
+
+<!-- Konkan Interactive Map -->
+<section class="container my-5">
+    <div class="text-center mb-4">
+        <h2>Explore Konkan on Map</h2>
+        <p>Find popular tourist destinations across Konkan.</p>
+    </div>
+
+    <div id="konkanMap" style="height: 450px; width: 100%; border-radius: 15px; z-index: 1;"></div>
+</section>
 
 
 <section class="destination-section">
@@ -765,9 +776,133 @@ Explore
 </section>
 
 
-
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script>
+    // Create Konkan Map
+    var map = L.map('konkanMap').setView([16.5, 73.5], 8);
+
+    // Add OpenStreetMap tiles
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Tourist destinations
+    var 
+ places = [
+    {
+        name: "Kondura Beach",
+        description: "A peaceful hidden beach in Sindhudurg, known for its clean shores and beautiful sunsets.",
+        coords: [15.91, 73.64]
+    },
+    {
+        name: "Redi Ganpati Mandir",
+        description: "A famous coastal temple in Redi, known for its huge Ganpati idol and peaceful atmosphere.",
+        coords: [15.72, 73.67]
+    },
+    {
+        name: "Kunkeshwar Temple",
+        description: "An ancient Shiva temple beside the Arabian Sea, surrounded by beautiful coastal views.",
+        coords: [16.22, 73.37]
+    },
+    {
+        name: "Shrivardhan Beach",
+        description: "A scenic beach destination known for its peaceful surroundings and relaxing atmosphere.",
+        coords: [18.03, 73.02]
+    },
+    {
+        name: "Ganpatipule",
+        description: "A popular coastal destination famous for its beautiful beach and Lord Ganesha temple.",
+        coords: [17.14, 73.27]
+    },
+    {
+        name: "Sindhudurg Fort",
+        description: "A historic sea fort built by Chhatrapati Shivaji Maharaj, offering beautiful ocean views.",
+        coords: [16.04, 73.46]
+    },
+    {
+        name: "Nivati Beach",
+        description: "A quiet beach in Sindhudurg known for its clear blue water and scenic coastline.",
+        coords: [15.83, 73.61]
+    },
+    {
+        name: "Vetoba Mandir Aaravali",
+        description: "A famous temple in Aaravali, known for its spiritual importance and peaceful surroundings.",
+        coords: [15.95, 73.65]
+    },
+    {
+        name: "Tarkarli Beach",
+        description: "A beautiful beach famous for clear blue water, white sand and water sports.",
+        coords: [16.02, 73.51]
+    },
+    {
+        name: "Devbag Beach",
+        description: "A scenic beach in Sindhudurg known for its peaceful coastline and stunning sunsets.",
+        coords: [15.97, 73.48]
+    },
+    {
+        name: "Laxminarayan Mandir Walawal",
+        description: "A peaceful temple in Walawal, known for its traditional architecture and spiritual atmosphere.",
+        coords: [16.05, 73.55]
+    },
+    {
+        name: "Aare Ware Beach",
+        description: "A beautiful coastal destination in Ratnagiri, famous for its scenic coastline and sea views.",
+        coords: [17.06, 73.28]
+    }
+];
+
+
+
+  
+   
+    // Create clickable KONKAN label
+    var konkanLabel = L.marker([16.5, 73.5], {
+        icon: L.divIcon({
+            className: '',
+            html: '<div style="background:#006994; color:white; padding:12px 25px; border-radius:25px; font-size:20px; font-weight:bold; box-shadow:0 3px 10px #555; cursor:pointer;">KONKAN</div>',
+            iconSize: [130, 45],
+            iconAnchor: [65, 22]
+        })
+    }).addTo(map);
+
+    // Show destinations when KONKAN is clicked
+    konkanLabel.on('click', function() {
+
+        map.removeLayer(konkanLabel);
+
+        places.forEach(function(place) {
+            L.marker(place.coords)
+                .addTo(map)
+                .bindPopup(
+                    "<div style='min-width:180px;'>" +
+                    "<h6 style='color:#006994; font-weight:bold;'>" +
+                    place.name + "</h6>" +
+                    "<p style='font-size:13px;'>" +
+                    place.description + "</p>" +
+                    "<a href='https://www.google.com/maps/search/?api=1&query=" +
+                    place.coords[0] + "," + place.coords[1] +
+                    "' target='_blank' rel='noopener noreferrer'>" +
+                    "Get Directions</a>" +
+                    "</div>"
+                );
+        });
+
+        // Show all destination markers
+        var destinationBounds = L.latLngBounds(
+            places.map(function(place) {
+                return place.coords;
+            })
+        );
+
+        map.fitBounds(destinationBounds, {padding: [30, 30]});
+    });
+
+
+</script>
 
 
 </body>
